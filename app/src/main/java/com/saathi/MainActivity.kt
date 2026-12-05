@@ -159,6 +159,27 @@ class MainActivity : ComponentActivity() {
 
                         Spacer(Modifier.height(30.dp))
 
+                        Button(
+                            onClick = {
+
+                                startActivity(
+                                    Intent(
+                                        this@MainActivity,
+                                        EmergencyActivity::class.java
+                                    )
+                                )
+                            },
+
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .height(60.dp)
+                        ) {
+
+                            Text("Family Guardian & Emergency Help")
+                        }
+
+                        Spacer(Modifier.height(20.dp))
+
                         Text(
                             text = "Saathi checks supported message notifications for possible scams.",
                             color = Color.White,

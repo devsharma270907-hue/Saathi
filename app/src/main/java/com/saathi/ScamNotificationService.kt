@@ -169,6 +169,32 @@ class ScamNotificationService :
                     PendingIntent.FLAG_IMMUTABLE
         )
 
+        val familyIntent = Intent(
+            this,
+            EmergencyActivity::class.java
+        )
+
+        val familyPendingIntent = PendingIntent.getActivity(
+            this,
+            201,
+            familyIntent,
+            PendingIntent.FLAG_UPDATE_CURRENT or
+                    PendingIntent.FLAG_IMMUTABLE
+        )
+
+        val voiceIntent = Intent(
+            this,
+            EmergencyActivity::class.java
+        ).putExtra("listen", true)
+
+        val voicePendingIntent = PendingIntent.getActivity(
+            this,
+            202,
+            voiceIntent,
+            PendingIntent.FLAG_UPDATE_CURRENT or
+                    PendingIntent.FLAG_IMMUTABLE
+        )
+
         val warning =
             "Do not transfer money under pressure. " +
                     "Verify independently."
@@ -188,6 +214,23 @@ class ScamNotificationService :
                 )
             )
             .setContentIntent(pendingIntent)
+
+            .addAction(
+                Notification.Action.Builder(
+                    android.R.drawable.ic_btn_speak_now,
+                    "Listen to Warning",
+                    voicePendingIntent
+                ).build()
+            )
+
+            .addAction(
+                Notification.Action.Builder(
+                    android.R.drawable.ic_menu_call,
+                    "Get Family Help",
+                    familyPendingIntent
+                ).build()
+            )
+
             .setAutoCancel(true)
             .setVisibility(
                 Notification.VISIBILITY_PRIVATE
